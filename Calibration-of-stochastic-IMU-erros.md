@@ -76,4 +76,30 @@ The Allan deviation plot for gyro and accelerometer are shown below.
 
 ### Wavelet Transform
 
+Wavelets are mathematical functions that cut up data into different frequency components, and then study each component with a resolution matched to its scale [src](https://en.wikipedia.org/wiki/Wavelet). The advantage of using wavelet transform is that it gives the possibility to know in which exact time we have a frequency contrary to a Fourier methods. And the similarity between the two methods that the Fourier analysis decompose the signal using sine and cosine as its base functions ( that are infinite in time) whereas wavelet analysis can decompose a signal into low and high frequency components using a wide variety of base functions that's called wavelets.
 
+In discrete time domain, the implementation of the wavelet transform is based on a bank of discrete time filters that have essentially half-band Low-pass and High-pass characteristics. The original signal is basically divided into two parts. The output of the low-pass filter is called the approximation (cA) of the original signal and the output of the high-pass filter is called the details (cD) of the original signal. This process is called the wavelet decomposition, and more and more decomposition are utilized (we call that multiple-level decomposition), the more we denoise our signal.
+
+##### Experiment
+
+The algorithm for experiment was created with python, the proposed denoising method was applied to a real data collected from the IMU lsd6mdu in static (4 hours of static data was collected) & dynamic mode.
+
+As shown below(100 samples of static data), if we increase the number of levels the signal become smoother(provide significant reduction of the stochastic errors) but if we exaggerate the number of levels we begin to cutting off some of the useful frequency components.
+
+![Ad_multiplelevels](/uploads/57db637e13dc9310876ee9f5ecfb96fc/Ad_multiplelevels.png)
+
+The results shows that 20 levels of decomposition are enough to provide significant reduction of noise.
+
+![raw_calib_filtered_data](/uploads/e467cfdf69cff9d0a748cad27d42f7be/raw_calib_filtered_data.png)
+
+- dynamic mode (real time plot) : 
+
+![delay2](/uploads/c361f070d373e435e34a3b40b8a3da8e/delay2.png)
+
+in real time plot, this part of the graph 
+
+![delay55](/uploads/dc5b7ad939812aa87646bb0152592601/delay55.png)
+
+for the interested, below the results of the 4 hours collected data-set with different levels: 50,100,5000,50000 respectively.( error in the plot the x-axis present samples not time)
+
+![ad_multiplelevels_4h](/uploads/ddad9c82b4f4de5343739e256b7f7028/ad_multiplelevels_4h.png)
