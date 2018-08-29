@@ -12,8 +12,9 @@ we pick out five basic noise terms:
 
 Quantization noise is one of the types of error introduced into analog signal that results from encoding it in digital form, and is represented by a slope of -1 in a log-log plot of an Allan deviation 
 ```math
-\sigma(\tau)=Q_{z}.\frac{\sqrt{3}}{T}
+\sigma(\tau)=Q_{z}.\frac{\sqrt{3}}{T} 
 ```
+
 > the magnitude of this noise (Qz) can be read at T=√3 .
 
 ### Angle (Velocity) random walk
@@ -59,18 +60,22 @@ The Allan Variance (AV) is a method of representing root mean square (RMS) rando
 error as a function of averaging time (Allan, 1966). As a time domain analysis technique, it is an accepted IEEE standard for inertial sensor specifications. If there are N samples data points with sampling interval Δt, then a group of n data points with n < (N-1)/2 can be created. Each group is called a cluster τ=nΔt, then average each cluster. This is a good example that describes the steps to be followed in order to [create an Allan deviation plot](https://www.nxp.com/files-static/sensors/doc/app_note/AN5087.pdf).
 
 A typical AV plot is shown below. For example, it is well known that the random walk is a significant noise component in low cost inertial sensors. The angular(velocity) random walk coefficient can be identified at T = 1 with a straight line of slope -0.5 as shown below.
-![allan_variance_base1](/uploads/1aecad552a0e9137556545ae5f70593f/allan_variance_base1.png)
+
+![allan_variance_base1](https://user-images.githubusercontent.com/36259353/44783807-10717c00-ab7b-11e8-9dad-ea273a5f55d1.png)
+
 
 ##### TEST RESULTS
 From the collected static data (about 4 hours static  data  record), we can get the the PSD plot of the Accelerometer and the gyroscope along the 3 axis as shown below.
 
-![psd_analysis](/uploads/2e8723c81d0067c91f47f85b1cd365d5/psd_analysis.png)
+![psd_analysis](https://user-images.githubusercontent.com/36259353/44783831-2a12c380-ab7b-11e8-81d6-9fbf41e0d102.png)
 
 The Allan deviation plot for gyro and accelerometer are shown below.
 
-![allan_variance_accelerometer](/uploads/5e36e8cd00a3407d523aa399fd608ff3/allan_variance_accelerometer.png)
 
-![allan_variation_gyroscope](/uploads/68f256c7a6e0c4a7f551977f6ad628bb/allan_variation_gyroscope.png)
+![allan_variance_accelerometer](https://user-images.githubusercontent.com/36259353/44783851-36971c00-ab7b-11e8-83b0-26887001dac3.png)
+
+
+![allan_variation_gyroscope](https://user-images.githubusercontent.com/36259353/44783891-4d3d7300-ab7b-11e8-9e6b-58f50efc8bab.png)
 
 > comment : AV analysis  has  been  widely  used  for  MEMS  stochastic  modelling, due to its simplicity and effectiveness. It is a great advantage that the noise terms  differ from region to region. And there is a relation between the AV and the PSD (because in the PSD the parameters are difficult to compute directly. Also it may be somewhat difficult for the non-system analyst to understand, since it is in the frequency domain.). Therefore, different noise coefficients can  be  easily  obtained  with  the  AV  plot. However, a long  static data record  may  be required,  even  dozens of hours, as we can see above even with 4 hours record the long-time slope is not fully determined.(I guess so)
 
@@ -86,20 +91,26 @@ The algorithm for experiment was created with python, the proposed denoising met
 
 As shown below(100 samples of static data), if we increase the number of levels the signal become smoother(provide significant reduction of the stochastic errors) but if we exaggerate the number of levels we begin to cutting off some of the useful frequency components.
 
-![Ad_multiplelevels](/uploads/57db637e13dc9310876ee9f5ecfb96fc/Ad_multiplelevels.png)
+
+![ad_multiplelevels](https://user-images.githubusercontent.com/36259353/44783909-5c242580-ab7b-11e8-94cc-2dfbf739c746.png)
 
 The results shows that 20 levels of decomposition are enough to provide significant reduction of noise.
 
-![raw_calib_filtered_data](/uploads/e467cfdf69cff9d0a748cad27d42f7be/raw_calib_filtered_data.png)
+
+![raw calib_filtered_data](https://user-images.githubusercontent.com/36259353/44783922-69411480-ab7b-11e8-9e17-02140bca7764.png)
+
 
 - dynamic mode (real time plot) : 
 
-![delay2](/uploads/c361f070d373e435e34a3b40b8a3da8e/delay2.png)
+![delay2](https://user-images.githubusercontent.com/36259353/44783933-72ca7c80-ab7b-11e8-9fcc-ef8d55f3eca4.png)
 
 in real time plot, this part of the graph 
 
-![delay55](/uploads/dc5b7ad939812aa87646bb0152592601/delay55.png)
+
+![delay55](https://user-images.githubusercontent.com/36259353/44783951-7cec7b00-ab7b-11e8-9668-c157177c4037.png)
 
 for the interested, below the results of the 4 hours collected data-set with different levels: 50,100,5000,50000 respectively.( error in the plot the x-axis present samples not time)
 
-![ad_multiplelevels_4h](/uploads/ddad9c82b4f4de5343739e256b7f7028/ad_multiplelevels_4h.png)
+
+![ad_multiplelevels_4h](https://user-images.githubusercontent.com/36259353/44783965-8675e300-ab7b-11e8-80e8-b5b2779b4e2a.png)
+
