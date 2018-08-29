@@ -18,14 +18,17 @@ Quantization noise is one of the types of error introduced into analog signal th
 
 ### Angle (Velocity) random walk
 
-The high frequency noise term that have correlation time much shorter than the sample time can contribute to the gyro angle (acceleration velocity) random walk,and is represented by a slope of -1 in a log-log plot of an Allan deviation 
+The high frequency noise term that have correlation time much shorter than the sample time can contribute to the gyro angle (acceleration velocity) random walk,and is represented by a slope of -1 in a log-log plot of an Allan deviation
+
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sigma(\tau)=\frac{N}{\sqrt{T}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sigma(\tau)=\frac{N}{\sqrt{T}}" title="\sigma(\tau)=\frac{N}{\sqrt{T}}" /></a>
 > the magnitude of this noise (N amplitude of the white noise) can be read at T=1 .
 
 ### Bias instability
 
 Bias instability is also known as "flicker noise", this is a low frequency bias fluctuation in the measured rate data. The origin of this noise is the electronics or other components susceptible to random flickering.
+
 <a href="https://www.codecogs.com/eqnedit.php?latex=\left\{&space;\begin{array}{rcr}&space;0&space;&&space;;&space;&&space;T\leq\frac{1}{f_{0}}&space;\\&space;0.664.B&space;&&space;;&space;&&space;T\ge\frac{1}{f_{0}}&space;\\&space;\end{array}&space;\right." target="_blank"><img src="https://latex.codecogs.com/gif.latex?\left\{&space;\begin{array}{rcr}&space;0&space;&&space;;&space;&&space;T\leq\frac{1}{f_{0}}&space;\\&space;0.664.B&space;&&space;;&space;&&space;T\ge\frac{1}{f_{0}}&space;\\&space;\end{array}&space;\right." title="\left\{ \begin{array}{rcr} 0 & ; & T\leq\frac{1}{f_{0}} \\ 0.664.B & ; & T\ge\frac{1}{f_{0}} \\ \end{array} \right." /></a>
+
 > B can be determined with the region of slope 0.
 
 ### Rate random walk
