@@ -11,9 +11,8 @@ we pick out five basic noise terms:
 ### Quantization noise
 
 Quantization noise is one of the types of error introduced into analog signal that results from encoding it in digital form, and is represented by a slope of -1 in a log-log plot of an Allan deviation 
-```math
-\sigma(\tau)=Q_{z}.\frac{\sqrt{3}}{T} 
-```
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=\sigma(\tau)=Q_{z}.\frac{\sqrt{3}}{T}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sigma(\tau)=Q_{z}.\frac{\sqrt{3}}{T}" title="\sigma(\tau)=Q_{z}.\frac{\sqrt{3}}{T}" /></a>
 
 > the magnitude of this noise (Qz) can be read at T=√3 .
 
