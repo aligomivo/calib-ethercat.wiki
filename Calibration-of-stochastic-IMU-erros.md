@@ -34,13 +34,17 @@ Bias instability is also known as "flicker noise", this is a low frequency bias 
 ### Rate random walk
 
 This is a random process of uncertain origin :unamused: ,and is represented by a slope of +0.5 in a log-log plot of an Allan deviation.
+
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sigma(\tau)=K.\sqrt{\frac{T}{3}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sigma(\tau)=K.\sqrt{\frac{T}{3}}" title="\sigma(\tau)=K.\sqrt{\frac{T}{3}}" /></a>
+
 > the magnitude of this noise (K) can be read at T=3 .
 
 ### Drift rate ramp
 
 This error belongs to deterministic errors, and is represented by a slope of +0.5 in a log-log plot of an Allan deviation 
+
 <a href="https://www.codecogs.com/eqnedit.php?latex=\sigma(\tau)=R.\frac{T}{\sqrt{2}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\sigma(\tau)=R.\frac{T}{\sqrt{2}}" title="\sigma(\tau)=R.\frac{T}{\sqrt{2}}" /></a>
+
 > the magnitude of this noise (K) can be read at T=√2 .
 
 ## The Allan variance
