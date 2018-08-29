@@ -23,7 +23,8 @@ The accelerometer fixed bias is the difference between the ideal 0g output and t
    - Placing the sensor module on a flat horizontal surface.(or an approximately horizontal surface )
    - Read the outputs and Rotate  the  sensor  module  180  degrees  on  the  surface  so  that  it  is  facing  the  opposite direction ( respectively for all axis )
 
-![biais_imu](/uploads/bb11beb0612bf1970f4c4df831d62d7f/biais_imu.jpg)
+![biais_imu](https://user-images.githubusercontent.com/36259353/44788791-84675080-ab8a-11e8-8a56-56a50b77d7bf.jpg)
+
 
    - Calculate the sensor module biases (Just the average value of the measurements on the aligned axes are used in this calculation):
 
@@ -68,6 +69,7 @@ To calculate the scale-factor of the gyroscope we have to rotate it in a constan
 #### Accelerometer Misalignment
 
 Accelerometer misalignment is calculated in a similar way to the scale factor, but instead of measuring along the gravity aligned axis, the two non-gravity axes are measured to find the cross-coupling.
+
 <a href="https://www.codecogs.com/eqnedit.php?latex=Ms_a=\begin{pmatrix}&space;0&space;&m_{a,xy}&space;&m_{a,xz}&space;\\&space;m_{a,yx}&space;&0&space;&m_{a,yz}&space;\\&space;m_{a,zx}&space;&m_{a,zy}&space;&0&space;\end{pmatrix}=&space;\begin{pmatrix}&space;0&space;&a_{y,&plus;}-a_{y,-}&space;&a_{z,&plus;}&plus;a_{z,-}&space;\\&space;a_{x,&plus;}-a_{x,-}&space;&0&space;&a_{z,&plus;}&plus;a_{z,-}&space;\\&space;a_{x,&plus;}&plus;a_{x,-}&space;&a_{y,&plus;}-a_{y,-}&space;&0&space;\end{pmatrix}\frac{1}{2g_l}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?Ms_a=\begin{pmatrix}&space;0&space;&m_{a,xy}&space;&m_{a,xz}&space;\\&space;m_{a,yx}&space;&0&space;&m_{a,yz}&space;\\&space;m_{a,zx}&space;&m_{a,zy}&space;&0&space;\end{pmatrix}=&space;\begin{pmatrix}&space;0&space;&a_{y,&plus;}-a_{y,-}&space;&a_{z,&plus;}&plus;a_{z,-}&space;\\&space;a_{x,&plus;}-a_{x,-}&space;&0&space;&a_{z,&plus;}&plus;a_{z,-}&space;\\&space;a_{x,&plus;}&plus;a_{x,-}&space;&a_{y,&plus;}-a_{y,-}&space;&0&space;\end{pmatrix}\frac{1}{2g_l}" title="Ms_a=\begin{pmatrix} 0 &m_{a,xy} &m_{a,xz} \\ m_{a,yx} &0 &m_{a,yz} \\ m_{a,zx} &m_{a,zy} &0 \end{pmatrix}= \begin{pmatrix} 0 &a_{y,+}-a_{y,-} &a_{z,+}+a_{z,-} \\ a_{x,+}-a_{x,-} &0 &a_{z,+}+a_{z,-} \\ a_{x,+}+a_{x,-} &a_{y,+}-a_{y,-} &0 \end{pmatrix}\frac{1}{2g_l}" /></a>
 
 the calculated misalignment : 
@@ -78,7 +80,9 @@ the calculated misalignment :
 
 The complete sensor error model for the accelerometer is :
 
-<a href="https://www.codecogs.com/eqnedit.php?latex=A_{out,31}=&space;B_a&space;&plus;&space;(I_{3,3}&space;&plus;&space;M_a&space;).A_{in,3,1}&space;&plus;&space;w_a" target="_blank"><img src="https://latex.codecogs.com/gif.latex?A_{out,31}=&space;B_a&space;&plus;&space;(I_{3,3}&space;&plus;&space;M_a&space;).A_{in,3,1}&space;&plus;&space;w_a" title="A_{out,31}= B_a + (I_{3,3} + M_a ).A_{in,3,1} + w_a" /></a> with <a href="https://www.codecogs.com/eqnedit.php?latex=w_a" target="_blank"><img src="https://latex.codecogs.com/gif.latex?w_a" title="w_a" /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=A_{out,31}=&space;B_a&space;&plus;&space;(I_{3,3}&space;&plus;&space;M_a&space;).A_{in,3,1}&space;&plus;&space;w_a" target="_blank"><img src="https://latex.codecogs.com/gif.latex?A_{out,31}=&space;B_a&space;&plus;&space;(I_{3,3}&space;&plus;&space;M_a&space;).A_{in,3,1}&space;&plus;&space;w_a" title="A_{out,31}= B_a + (I_{3,3} + M_a ).A_{in,3,1} + w_a" /></a> 
+
+with  <a href="https://www.codecogs.com/eqnedit.php?latex=w_a" target="_blank"><img src="https://latex.codecogs.com/gif.latex?w_a" title="w_a" /></a>
  is the white noise which is a stochastic error and I admit for the moment that by averaging the samples we eliminate it (what's not totally true but for the moment it acceptable )
 
 
@@ -99,9 +103,11 @@ And error model for the gyroscope is
 
 
 
-![acc_y_p_nc](/uploads/776d7815b37a7317985382a14df9d6f7/acc_y_p_nc.png)
+![acc_y_p_nc](https://user-images.githubusercontent.com/36259353/44788866-b11b6800-ab8a-11e8-97e6-1035008bc0ec.png)
 
-![acc_y_p_cal](/uploads/870b6012b8fba3cc04df71475f6b8f6f/acc_y_p_cal.png)
+
+![acc_y_p_cal](https://user-images.githubusercontent.com/36259353/44788887-bd9fc080-ab8a-11e8-820c-0dd179fbc639.png)
+
 
 
 ### Gyroscope calibration
@@ -118,11 +124,8 @@ As we don't have a thermal chamber we are going to use the Ramp method, which re
 
 I tested the IMU calibration results at more than 8 temperature points, by using a heating resistor to heat, and to maintain the temperature at a fixed point, I have confine the IMU with sponge's piece to kept the temperature for a while.
 
-> 2 pictures (confined IMU and heating IMU)
+![temp_experiment](https://user-images.githubusercontent.com/36259353/44789610-8b8f5e00-ab8c-11e8-91cf-391ba9cda600.png)
 
-
- 
- 
 
 ### Relationship between IMU errors and temperature
 
